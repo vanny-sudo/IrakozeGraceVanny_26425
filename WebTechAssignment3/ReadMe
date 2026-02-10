@@ -24,6 +24,7 @@ This repository contains 6 fully functional RESTful API projects built with Spri
 - Sample data: 3 books initialized
 - Proper HTTP status codes (200, 201, 204, 404)
 
+![alts](001.png)
 ---
 
 ### 2. Student Registration API 🎓
