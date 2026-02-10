@@ -1,0 +1,153 @@
+{
+    "apiName": "Student Registration Management API",
+    "baseUrl": "http://localhost:8080",
+    "endpoints": [
+        {
+            "name": "Get All Students",
+            "method": "GET",
+            "url": "/api/students",
+            "description": "Retrieve all registered students",
+            "expectedResponse": {
+                "status": 200,
+                "body": [
+                    {
+                        "studentId": 1,
+                        "firstName": "John",
+                        "lastName": "Doe",
+                        "email": "john.doe@example.com",
+                        "major": "Computer Science",
+                        "gpa": 3.8
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Get Student by ID",
+            "method": "GET",
+            "url": "/api/students/1",
+            "description": "Retrieve a specific student by ID",
+            "expectedResponse": {
+                "status": 200,
+                "body": {
+                    "studentId": 1,
+                    "firstName": "John",
+                    "lastName": "Doe",
+                    "email": "john.doe@example.com",
+                    "major": "Computer Science",
+                    "gpa": 3.8
+                }
+            }
+        },
+        {
+            "name": "Get Students by Major",
+            "method": "GET",
+            "url": "/api/students/major/Computer Science",
+            "description": "Get all students in a specific major",
+            "expectedResponse": {
+                "status": 200,
+                "body": [
+                    {
+                        "studentId": 1,
+                        "firstName": "John",
+                        "lastName": "Doe",
+                        "email": "john.doe@example.com",
+                        "major": "Computer Science",
+                        "gpa": 3.8
+                    },
+                    {
+                        "studentId": 2,
+                        "firstName": "Jane",
+                        "lastName": "Smith",
+                        "email": "jane.smith@example.com",
+                        "major": "Computer Science",
+                        "gpa": 3.9
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Filter Students by GPA",
+            "method": "GET",
+            "url": "/api/students/filter?gpa=3.5",
+            "description": "Get students with GPA >= specified value",
+            "expectedResponse": {
+                "status": 200,
+                "body": [
+                    {
+                        "studentId": 1,
+                        "firstName": "John",
+                        "lastName": "Doe",
+                        "email": "john.doe@example.com",
+                        "major": "Computer Science",
+                        "gpa": 3.8
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Register New Student",
+            "method": "POST",
+            "url": "/api/students",
+            "description": "Register a new student",
+            "requestBody": {
+                "firstName": "Alice",
+                "lastName": "Johnson",
+                "email": "alice.j@example.com",
+                "major": "Mathematics",
+                "gpa": 3.7
+            },
+            "expectedResponse": {
+                "status": 201,
+                "body": {
+                    "studentId": 6,
+                    "firstName": "Alice",
+                    "lastName": "Johnson",
+                    "email": "alice.j@example.com",
+                    "major": "Mathematics",
+                    "gpa": 3.7
+                }
+            }
+        },
+        {
+            "name": "Update Student Information",
+            "method": "PUT",
+            "url": "/api/students/1",
+            "description": "Update existing student information",
+            "requestBody": {
+                "firstName": "John",
+                "lastName": "Doe",
+                "email": "john.doe@university.com",
+                "major": "Computer Science",
+                "gpa": 3.9
+            },
+            "expectedResponse": {
+                "status": 200,
+                "body": {
+                    "studentId": 1,
+                    "firstName": "John",
+                    "lastName": "Doe",
+                    "email": "john.doe@university.com",
+                    "major": "Computer Science",
+                    "gpa": 3.9
+                }
+            }
+        }
+    ],
+    "testScenarios": [
+        {
+            "scenario": "Student registration and retrieval",
+            "steps": [
+                "POST /api/students to register new student",
+                "GET /api/students to verify student list",
+                "GET /api/students/{id} to get specific student"
+            ]
+        },
+        {
+            "scenario": "Filter students by academic performance",
+            "steps": [
+                "GET /api/students/filter?gpa=3.5 to find high-performing students",
+                "GET /api/students/major/Computer Science to find CS majors"
+            ]
+        }
+    ]
+}

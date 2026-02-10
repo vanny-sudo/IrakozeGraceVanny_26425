@@ -1,0 +1,114 @@
+{
+  "apiName": "Library Book Management API",
+  "baseUrl": "http://localhost:8080",
+  "endpoints": [
+    {
+      "name": "Get All Books",
+      "method": "GET",
+      "url": "/api/books",
+      "description": "Retrieve all books in the library",
+      "expectedResponse": {
+        "status": 200,
+        "body": [
+          {
+            "id": 1,
+            "title": "Clean Code",
+            "author": "Robert Martin",
+            "isbn": "978-0132350884",
+            "publicationYear": 2008
+          },
+          {
+            "id": 2,
+            "title": "Effective Java",
+            "author": "Joshua Bloch",
+            "isbn": "978-0134685991",
+            "publicationYear": 2018
+          }
+        ]
+      }
+    },
+    {
+      "name": "Get Book by ID",
+      "method": "GET",
+      "url": "/api/books/1",
+      "description": "Retrieve a specific book by ID",
+      "expectedResponse": {
+        "status": 200,
+        "body": {
+          "id": 1,
+          "title": "Clean Code",
+          "author": "Robert Martin",
+          "isbn": "978-0132350884",
+          "publicationYear": 2008
+        }
+      }
+    },
+    {
+      "name": "Search Books by Title",
+      "method": "GET",
+      "url": "/api/books/search?title=Java",
+      "description": "Search for books by title (partial match)",
+      "expectedResponse": {
+        "status": 200,
+        "body": [
+          {
+            "id": 2,
+            "title": "Effective Java",
+            "author": "Joshua Bloch",
+            "isbn": "978-0134685991",
+            "publicationYear": 2018
+          }
+        ]
+      }
+    },
+    {
+      "name": "Add New Book",
+      "method": "POST",
+      "url": "/api/books",
+      "description": "Add a new book to the library",
+      "requestBody": {
+        "title": "Spring Boot in Action",
+        "author": "Craig Walls",
+        "isbn": "978-1617292545",
+        "publicationYear": 2016
+      },
+      "expectedResponse": {
+        "status": 201,
+        "body": {
+          "id": 4,
+          "title": "Spring Boot in Action",
+          "author": "Craig Walls",
+          "isbn": "978-1617292545",
+          "publicationYear": 2016
+        }
+      }
+    },
+    {
+      "name": "Delete Book",
+      "method": "DELETE",
+      "url": "/api/books/1",
+      "description": "Delete a book by ID",
+      "expectedResponse": {
+        "status": 204,
+        "body": null
+      }
+    }
+  ],
+  "testScenarios": [
+    {
+      "scenario": "Add and retrieve a book",
+      "steps": [
+        "POST /api/books with new book data",
+        "GET /api/books to verify book was added",
+        "GET /api/books/{id} to retrieve the specific book"
+      ]
+    },
+    {
+      "scenario": "Search functionality",
+      "steps": [
+        "GET /api/books/search?title=Code to find books with 'Code' in title",
+        "Verify results contain 'Clean Code'"
+      ]
+    }
+  ]
+}

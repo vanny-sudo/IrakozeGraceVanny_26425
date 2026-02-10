@@ -1,0 +1,169 @@
+{
+    "apiName": "Restaurant Menu Management API",
+    "baseUrl": "http://localhost:8080",
+    "endpoints": [
+        {
+            "name": "Get All Menu Items",
+            "method": "GET",
+            "url": "/api/menu",
+            "description": "Retrieve all menu items",
+            "expectedResponse": {
+                "status": 200,
+                "body": [
+                    {
+                        "id": 1,
+                        "name": "Caesar Salad",
+                        "description": "Fresh romaine lettuce with parmesan and croutons",
+                        "price": 8.99,
+                        "category": "Appetizer",
+                        "available": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Get Menu Item by ID",
+            "method": "GET",
+            "url": "/api/menu/1",
+            "description": "Retrieve a specific menu item",
+            "expectedResponse": {
+                "status": 200,
+                "body": {
+                    "id": 1,
+                    "name": "Caesar Salad",
+                    "description": "Fresh romaine lettuce with parmesan and croutons",
+                    "price": 8.99,
+                    "category": "Appetizer",
+                    "available": true
+                }
+            }
+        },
+        {
+            "name": "Get Items by Category",
+            "method": "GET",
+            "url": "/api/menu/category/Main Course",
+            "description": "Get all items in a specific category",
+            "expectedResponse": {
+                "status": 200,
+                "body": [
+                    {
+                        "id": 3,
+                        "name": "Grilled Salmon",
+                        "description": "Atlantic salmon with lemon butter sauce",
+                        "price": 22.99,
+                        "category": "Main Course",
+                        "available": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Get Available Items",
+            "method": "GET",
+            "url": "/api/menu/available?available=true",
+            "description": "Get items by availability status",
+            "expectedResponse": {
+                "status": 200,
+                "body": [
+                    {
+                        "id": 1,
+                        "name": "Caesar Salad",
+                        "description": "Fresh romaine lettuce with parmesan and croutons",
+                        "price": 8.99,
+                        "category": "Appetizer",
+                        "available": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Search Menu Items",
+            "method": "GET",
+            "url": "/api/menu/search?name=Salmon",
+            "description": "Search menu items by name",
+            "expectedResponse": {
+                "status": 200,
+                "body": [
+                    {
+                        "id": 3,
+                        "name": "Grilled Salmon",
+                        "description": "Atlantic salmon with lemon butter sauce",
+                        "price": 22.99,
+                        "category": "Main Course",
+                        "available": true
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Add Menu Item",
+            "method": "POST",
+            "url": "/api/menu",
+            "description": "Add a new menu item",
+            "requestBody": {
+                "name": "Margherita Pizza",
+                "description": "Classic pizza with tomato, mozzarella, and basil",
+                "price": 14.99,
+                "category": "Main Course",
+                "available": true
+            },
+            "expectedResponse": {
+                "status": 201,
+                "body": {
+                    "id": 10,
+                    "name": "Margherita Pizza",
+                    "description": "Classic pizza with tomato, mozzarella, and basil",
+                    "price": 14.99,
+                    "category": "Main Course",
+                    "available": true
+                }
+            }
+        },
+        {
+            "name": "Toggle Item Availability",
+            "method": "PUT",
+            "url": "/api/menu/1/availability",
+            "description": "Toggle availability of a menu item",
+            "expectedResponse": {
+                "status": 200,
+                "body": {
+                    "id": 1,
+                    "name": "Caesar Salad",
+                    "description": "Fresh romaine lettuce with parmesan and croutons",
+                    "price": 8.99,
+                    "category": "Appetizer",
+                    "available": false
+                }
+            }
+        },
+        {
+            "name": "Delete Menu Item",
+            "method": "DELETE",
+            "url": "/api/menu/1",
+            "description": "Remove a menu item",
+            "expectedResponse": {
+                "status": 204,
+                "body": null
+            }
+        }
+    ],
+    "testScenarios": [
+        {
+            "scenario": "Menu management workflow",
+            "steps": [
+                "POST /api/menu to add new item",
+                "GET /api/menu to view all items",
+                "PUT /api/menu/{id}/availability to update availability",
+                "DELETE /api/menu/{id} to remove item"
+            ]
+        },
+        {
+            "scenario": "Customer browsing menu",
+            "steps": [
+                "GET /api/menu/available?available=true to see available items",
+                "GET /api/menu/category/Dessert to browse desserts",
+                "GET /api/menu/search?name=Chocolate to find specific items"
+            ]
+        }
+    ]
+}

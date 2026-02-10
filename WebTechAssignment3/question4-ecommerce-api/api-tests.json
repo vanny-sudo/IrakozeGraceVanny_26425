@@ -1,0 +1,244 @@
+{
+    "apiName": "E-Commerce Product Catalog API",
+    "baseUrl": "http://localhost:8080",
+    "endpoints": [
+        {
+            "name": "Get All Products (with Pagination)",
+            "method": "GET",
+            "url": "/api/products?page=0&limit=10",
+            "description": "Retrieve products with pagination",
+            "expectedResponse": {
+                "status": 200,
+                "body": [
+                    {
+                        "productId": 1,
+                        "name": "iPhone 15 Pro",
+                        "description": "Latest Apple smartphone with A17 chip",
+                        "price": 999.99,
+                        "category": "Electronics",
+                        "stockQuantity": 50,
+                        "brand": "Apple"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Get Product by ID",
+            "method": "GET",
+            "url": "/api/products/1",
+            "description": "Retrieve a specific product",
+            "expectedResponse": {
+                "status": 200,
+                "body": {
+                    "productId": 1,
+                    "name": "iPhone 15 Pro",
+                    "description": "Latest Apple smartphone with A17 chip",
+                    "price": 999.99,
+                    "category": "Electronics",
+                    "stockQuantity": 50,
+                    "brand": "Apple"
+                }
+            }
+        },
+        {
+            "name": "Get Products by Category",
+            "method": "GET",
+            "url": "/api/products/category/Electronics",
+            "description": "Get all products in a category",
+            "expectedResponse": {
+                "status": 200,
+                "body": [
+                    {
+                        "productId": 1,
+                        "name": "iPhone 15 Pro",
+                        "description": "Latest Apple smartphone with A17 chip",
+                        "price": 999.99,
+                        "category": "Electronics",
+                        "stockQuantity": 50,
+                        "brand": "Apple"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Get Products by Brand",
+            "method": "GET",
+            "url": "/api/products/brand/Apple",
+            "description": "Get all products from a specific brand",
+            "expectedResponse": {
+                "status": 200,
+                "body": [
+                    {
+                        "productId": 1,
+                        "name": "iPhone 15 Pro",
+                        "description": "Latest Apple smartphone with A17 chip",
+                        "price": 999.99,
+                        "category": "Electronics",
+                        "stockQuantity": 50,
+                        "brand": "Apple"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Search Products",
+            "method": "GET",
+            "url": "/api/products/search?keyword=laptop",
+            "description": "Search products by keyword in name or description",
+            "expectedResponse": {
+                "status": 200,
+                "body": [
+                    {
+                        "productId": 3,
+                        "name": "MacBook Pro M3",
+                        "description": "14-inch laptop with M3 chip",
+                        "price": 1999.99,
+                        "category": "Electronics",
+                        "stockQuantity": 15,
+                        "brand": "Apple"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Filter by Price Range",
+            "method": "GET",
+            "url": "/api/products/price-range?min=100&max=500",
+            "description": "Get products within a price range",
+            "expectedResponse": {
+                "status": 200,
+                "body": [
+                    {
+                        "productId": 7,
+                        "name": "Dyson Vacuum",
+                        "description": "Cordless stick vacuum cleaner",
+                        "price": 499.99,
+                        "category": "Home",
+                        "stockQuantity": 20,
+                        "brand": "Dyson"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Get In-Stock Products",
+            "method": "GET",
+            "url": "/api/products/in-stock",
+            "description": "Get products with stock > 0",
+            "expectedResponse": {
+                "status": 200,
+                "body": [
+                    {
+                        "productId": 1,
+                        "name": "iPhone 15 Pro",
+                        "description": "Latest Apple smartphone with A17 chip",
+                        "price": 999.99,
+                        "category": "Electronics",
+                        "stockQuantity": 50,
+                        "brand": "Apple"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Add Product",
+            "method": "POST",
+            "url": "/api/products",
+            "description": "Add a new product to catalog",
+            "requestBody": {
+                "name": "AirPods Pro",
+                "description": "Wireless earbuds with active noise cancellation",
+                "price": 249.99,
+                "category": "Electronics",
+                "stockQuantity": 100,
+                "brand": "Apple"
+            },
+            "expectedResponse": {
+                "status": 201,
+                "body": {
+                    "productId": 12,
+                    "name": "AirPods Pro",
+                    "description": "Wireless earbuds with active noise cancellation",
+                    "price": 249.99,
+                    "category": "Electronics",
+                    "stockQuantity": 100,
+                    "brand": "Apple"
+                }
+            }
+        },
+        {
+            "name": "Update Product",
+            "method": "PUT",
+            "url": "/api/products/1",
+            "description": "Update product details",
+            "requestBody": {
+                "name": "iPhone 15 Pro",
+                "description": "Latest Apple smartphone with A17 chip and titanium design",
+                "price": 949.99,
+                "category": "Electronics",
+                "stockQuantity": 60,
+                "brand": "Apple"
+            },
+            "expectedResponse": {
+                "status": 200,
+                "body": {
+                    "productId": 1,
+                    "name": "iPhone 15 Pro",
+                    "description": "Latest Apple smartphone with A17 chip and titanium design",
+                    "price": 949.99,
+                    "category": "Electronics",
+                    "stockQuantity": 60,
+                    "brand": "Apple"
+                }
+            }
+        },
+        {
+            "name": "Update Stock Quantity",
+            "method": "PATCH",
+            "url": "/api/products/1/stock?quantity=75",
+            "description": "Update only stock quantity",
+            "expectedResponse": {
+                "status": 200,
+                "body": {
+                    "productId": 1,
+                    "name": "iPhone 15 Pro",
+                    "description": "Latest Apple smartphone with A17 chip",
+                    "price": 999.99,
+                    "category": "Electronics",
+                    "stockQuantity": 75,
+                    "brand": "Apple"
+                }
+            }
+        },
+        {
+            "name": "Delete Product",
+            "method": "DELETE",
+            "url": "/api/products/1",
+            "description": "Remove a product from catalog",
+            "expectedResponse": {
+                "status": 204,
+                "body": null
+            }
+        }
+    ],
+    "testScenarios": [
+        {
+            "scenario": "Product catalog browsing",
+            "steps": [
+                "GET /api/products?page=0&limit=10 for first page",
+                "GET /api/products/category/Electronics to filter by category",
+                "GET /api/products/brand/Apple to filter by brand",
+                "GET /api/products/price-range?min=0&max=1000 to filter by price"
+            ]
+        },
+        {
+            "scenario": "Inventory management",
+            "steps": [
+                "POST /api/products to add new product",
+                "PATCH /api/products/{id}/stock to update inventory",
+                "GET /api/products/in-stock to check available items",
+                "PUT /api/products/{id} to update product details"
+            ]
+        }
+    ]
+}
