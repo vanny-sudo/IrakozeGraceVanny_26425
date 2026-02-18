@@ -12,7 +12,7 @@ It provides basic product management features including CRUD operations and sear
 - Spring Data JPA
 - Hibernate
 - Maven
-- PostgreSQL (or any configured relational database)
+- PostgreSQL
 - Git & GitHub
 
 ---
@@ -33,4 +33,5 @@ It provides basic product management features including CRUD operations and sear
 ##  API Endpoints
 
 ###  Add Product
+
 
