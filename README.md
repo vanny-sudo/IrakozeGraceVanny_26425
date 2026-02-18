@@ -5,7 +5,7 @@ It provides basic product management features including CRUD operations and sear
 
 ---
 
-## 🛠 Technologies Used
+##  Technologies Used
 
 - Java
 - Spring Boot
@@ -17,7 +17,7 @@ It provides basic product management features including CRUD operations and sear
 
 ---
 
-## 📦 Features
+##  Features
 
 - Add a new product
 - View all products
@@ -30,6 +30,7 @@ It provides basic product management features including CRUD operations and sear
 
 ---
 
-## 🔗 API Endpoints
+##  API Endpoints
 
-### ➕ Add Product
+###  Add Product
+
